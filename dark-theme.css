@@ -1,0 +1,244 @@
+/* =========================================================
+   IMVU Dark — Darcula-style theme for the old IMVU website
+   Inspired by JetBrains IDEA's Darcula UI/editor palette.
+   (Not affiliated with JetBrains; "Darcula" is a trademark of
+   JetBrains s.r.o. — used here as a stylistic reference.)
+
+   Palette roles (Darcula):
+     bg       #2B2B2B  editor / page background
+     panel    #3C3F41  UI panels, toolbars, surfaces
+     panel2   #313335  alt surface (rows / inputs)
+     line     #323232  borders / separators
+     fg       #BBBBBB  default UI text
+     muted    #808080  grey / disabled text
+     keyword  #CC7832  orange — primary accent, focus, CTA
+     string   #6A8759  green — code / pre
+     class    #FFC66D  warm yellow — headings, emphasis
+     number   #6897BB  blue — numbers/constants (reserve)
+     error    #BC3F3C  red (reserve)
+     link     #589DF6  blue — links
+     link-h   #91CCFF  brighter blue — link hover
+     select   #214283  selection background
+
+   Theme toggle:
+   Everything inside @scope (html:not(.imvu-dark-off)) { ... } is the
+   theme. content.js adds class `imvu-dark-off` to <html> when
+   chrome.storage.sync.themeEnabled === false; @scope then matches
+   nothing and the page falls back to native IMVU styles. Palette
+   tokens on :root and #imvu-dark-tool-banner styles are intentionally
+   OUTSIDE the scope — variables stay defined, and the banner remains
+   styled even when the theme is disabled.
+
+   When adding new page-specific rules, put them inside @scope to be
+   toggleable. Pure layout/utility rules can go outside.
+   ========================================================= */
+
+:root {
+  /* Surfaces */
+  --d-bg:         #2B2B2B;
+  --d-panel:      #3C3F41;
+  --d-panel2:     #313335;
+  --d-line:       #323232;
+
+  /* Text */
+  --d-fg:         #BBBBBB;
+  --d-muted:      #808080;
+  --d-comment:    #808080;
+
+  /* Accents — Darcula syntax palette */
+  --d-keyword:    #CC7832;
+  --d-string:     #6A8759;
+  --d-class:      #FFC66D;
+  --d-number:     #6897BB;
+  --d-error:      #BC3F3C;
+  --d-link:       #589DF6;
+  --d-link-hover: #91CCFF;
+  --d-selection:  #214283;
+}
+
+@scope (html:not(.imvu-dark-off)) {
+  /* ---- Base surfaces ---- */
+  html, body {
+    background-color: var(--d-bg) !important;
+    color: var(--d-fg) !important;
+  }
+
+  /* Generic structural containers: make transparent so they
+     inherit the dark page background instead of staying white. */
+  div, span, p, table, thead, tbody, tfoot, tr, td, th,
+  section, article, main, header, footer, nav, aside,
+  ul, ol, li, dl, dt, dd, form, fieldset, center, font,
+  figure, figcaption, h1, h2, h3, h4, h5, h6, label, b, i, em, strong, small {
+    background-color: transparent !important;
+    border-color: var(--d-line) !important;
+    color: inherit;
+  }
+
+  /* Text colors */
+  body, p, td, th, li, dd, dt, span, label, font, small, div {
+    color: var(--d-fg) !important;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--d-class) !important;
+  }
+  .muted, .subtle, .grey, .gray, small, .small {
+    color: var(--d-muted) !important;
+  }
+
+  /* ---- Links ---- */
+  a, a:visited {
+    color: var(--d-link) !important;
+  }
+  a:hover, a:focus {
+    color: var(--d-link-hover) !important;
+  }
+
+  /* ---- Panels / cards / boxes (re-add a subtle surface) ---- */
+  .box, .panel, .module, .widget, .card, .well, .block,
+  .content, #content, .container, .section, .pane, .frame,
+  [class*="panel"], [class*="module"], [class*="widget"],
+  [class*="card"], [class*="box"], [class*="block"] {
+    background-color: var(--d-panel) !important;
+    border-color: var(--d-line) !important;
+  }
+
+  /* ---- Override hard-coded light backgrounds (inline & bgcolor) ---- */
+  [bgcolor="#ffffff"], [bgcolor="#FFFFFF"], [bgcolor="#fff"],
+  [bgcolor="#FFF"], [bgcolor="white"], [bgcolor="#f0f0f0"],
+  [bgcolor="#eeeeee"], [bgcolor="#dddddd"], [bgcolor="#cccccc"],
+  [style*="background-color: #fff"], [style*="background-color:#fff"],
+  [style*="background: #fff"], [style*="background:#fff"],
+  [style*="background-color: white"], [style*="background-color:white"],
+  [style*="background: white"], [style*="background:white"],
+  [style*="background-color: rgb(255, 255, 255)"],
+  [style*="background-color: #f"], [style*="background:#f"],
+  [style*="background-color:#f"], [style*="background: #f"] {
+    background-color: var(--d-panel) !important;
+    color: var(--d-fg) !important;
+  }
+
+  /* Tables that use light striping */
+  table[border], table.data, table.list, .table tr:nth-child(even) td {
+    background-color: transparent !important;
+  }
+  tr:hover td {
+    background-color: var(--d-panel2) !important;
+  }
+
+  /* ---- Form controls ---- */
+  input, textarea, select, button,
+  input[type="text"], input[type="search"], input[type="password"],
+  input[type="email"], input[type="number"], input[type="url"] {
+    background-color: var(--d-panel2) !important;
+    color: var(--d-fg) !important;
+    border: 1px solid var(--d-line) !important;
+    border-radius: 4px;
+  }
+  input::placeholder, textarea::placeholder {
+    color: var(--d-comment) !important;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--d-keyword) !important;
+    outline: none !important;
+  }
+
+  /* Buttons / submit-style inputs */
+  button, input[type="submit"], input[type="button"], input[type="reset"],
+  .button, .btn, a.button, a.btn {
+    background-color: var(--d-line) !important;
+    color: var(--d-fg) !important;
+    border: 1px solid var(--d-comment) !important;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  button:hover, input[type="submit"]:hover, input[type="button"]:hover,
+  .button:hover, .btn:hover, a.button:hover, a.btn:hover {
+    background-color: var(--d-keyword) !important;
+    color: var(--d-bg) !important;
+    border-color: var(--d-keyword) !important;
+  }
+
+  /* ---- Borders / rules ---- */
+  hr {
+    border: none !important;
+    border-top: 1px solid var(--d-line) !important;
+    background: transparent !important;
+  }
+  *, *::before, *::after {
+    border-color: var(--d-line);
+  }
+
+  /* ---- Keep media intact (don't tint images/video) ---- */
+  img, video, canvas, svg, iframe, object, embed {
+    background-color: transparent !important;
+  }
+
+  /* ---- Code / pre ---- */
+  pre, code, kbd, samp {
+    background-color: var(--d-panel2) !important;
+    color: var(--d-string) !important;
+    border-color: var(--d-line) !important;
+  }
+
+  /* ---- Scrollbar ---- */
+  * {
+    scrollbar-color: var(--d-line) var(--d-bg);
+    scrollbar-width: thin;
+  }
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: var(--d-bg); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--d-line);
+    border-radius: 6px;
+    border: 3px solid var(--d-bg);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--d-comment); }
+
+  /* ---- Selection ---- */
+  ::selection {
+    background: var(--d-selection);
+    color: var(--d-fg);
+  }
+}
+
+/* =========================================================
+   Injected stats-tool banner (see content.js)
+   Intentionally OUTSIDE @scope — the banner is a standalone feature
+   that should keep working even when the user disables the dark theme.
+   ========================================================= */
+#imvu-dark-tool-banner {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  margin: 12px auto;
+  padding: 12px 16px;
+  max-width: 980px;
+  background: linear-gradient(90deg, var(--d-panel) 0%, var(--d-panel2) 100%) !important;
+  border: 1px solid var(--d-keyword) !important;
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+  font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+#imvu-dark-tool-banner .idt-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+#imvu-dark-tool-banner .idt-text {
+  flex: 1;
+  color: var(--d-fg) !important;
+  font-size: 14px;
+}
+#imvu-dark-tool-banner .idt-text b { color: var(--d-class) !important; }
+#imvu-dark-tool-banner a.idt-cta {
+  display: inline-block;
+  padding: 8px 16px;
+  background: var(--d-keyword) !important;
+  color: var(--d-bg) !important;
+  font-weight: 700;
+  text-decoration: none !important;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+#imvu-dark-tool-banner a.idt-cta:hover {
+  background: var(--d-class) !important;
+}
